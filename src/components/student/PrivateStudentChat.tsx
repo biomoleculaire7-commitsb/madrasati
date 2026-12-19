@@ -132,7 +132,7 @@ export const PrivateStudentChat: React.FC<PrivateStudentChatProps> = ({ currentU
 
     fetchServerConvs();
     // Live active polling every 1.8 seconds to catch incoming conversations in real-time
-    const convIntervalId = setInterval(fetchServerConvs, 1800);
+    const convIntervalId = setInterval(fetchServerConvs, 15000);
 
     // 3. Firestore snapshot listener
     const unsubscribeCloud = initPrivateConversationsSync(
@@ -187,7 +187,7 @@ export const PrivateStudentChat: React.FC<PrivateStudentChatProps> = ({ currentU
 
     fetchActiveMessages();
     // Live active polling every 1.5 seconds for instant chat experience across devices and tabs
-    const msgIntervalId = setInterval(fetchActiveMessages, 1500);
+    const msgIntervalId = setInterval(fetchActiveMessages, 5000);
 
     // 3. Firestore Realtime Sync
     const unsubscribeCloud = initPrivateMessagesSync(activeConvId, (cloudMsgs: PrivateMessage[]) => {
