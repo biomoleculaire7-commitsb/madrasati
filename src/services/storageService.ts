@@ -598,7 +598,7 @@ export function initStorage(): void {
   if (!(window as any).__benNaamaSyncInterval) {
     (window as any).__benNaamaSyncInterval = setInterval(() => {
       syncWithServer(false).catch(() => {});
-    }, 2500);
+    }, 30000);
     window.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         syncWithServer(true).catch(() => {});
@@ -4027,7 +4027,7 @@ export function subscribeToLivePresence(
   window.addEventListener('presence-updated', handleLocalPresence);
 
   fetchServerPresence();
-  const pollInterval = setInterval(fetchServerPresence, 5_000);
+  const pollInterval = setInterval(fetchServerPresence, 30_000);
 
   return () => {
     if (unsubFirestore) unsubFirestore();
